@@ -4,7 +4,7 @@ import json
 import streamlit as st
 
 AGENT_ID = "agente-de-pdf"
-ENDPOINT = f"http://localhost:7777/agents/{AGENT_ID}/runs"
+ENDPOINT = f"https://projeto-agno-api.onrender.com/agents/{AGENT_ID}/runs"
 
 # 2- Conexao com o Agno ===============================
 def get_response_stream(message: str):

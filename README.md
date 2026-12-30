@@ -27,7 +27,7 @@ Requisitos: Python 3.13, [uv](https://docs.astral.sh/uv/) e uma chave da OpenAI.
    OPENAI_API_KEY=sua-chave
    ```
 
-3. Inicie a API na porta 7777, que é a usada pela interface:
+3. Inicie a API na porta 7777:
 
    ```bash
    uv run uvicorn exemplo2:app --app-dir deploy --port 7777
@@ -35,7 +35,15 @@ Requisitos: Python 3.13, [uv](https://docs.astral.sh/uv/) e uma chave da OpenAI.
 
    Na primeira execução, o PDF é baixado e indexado, o que pode demorar um pouco. A documentação da API fica em http://localhost:7777/docs.
 
-4. Em outro terminal, inicie a interface:
+4. Em `deploy/exemplo4.py`, aponte a interface para a API local. Sem essa troca, ela usa a API publicada no Render:
+
+   ```python
+   ENDPOINT = f"http://localhost:7777/agents/{AGENT_ID}/runs"
+   ```
+
+   Não faça commit dessa alteração, pois o deploy usa a URL do Render.
+
+5. Em outro terminal, inicie a interface:
 
    ```bash
    uv run streamlit run deploy/exemplo4.py
@@ -60,10 +68,10 @@ Quando o deploy terminar, abra `https://<sua-api>.onrender.com/agents`. O agente
 
 ### 2. Interface
 
-Antes do deploy, troque o endereço local pela URL da API em `deploy/exemplo4.py` e faça o commit:
+A interface já aponta para a API publicada, em `deploy/exemplo4.py`. Se a URL da sua API for outra, altere esta linha e faça o commit antes do deploy:
 
 ```python
-ENDPOINT = f"https://<sua-api>.onrender.com/agents/{AGENT_ID}/runs"
+ENDPOINT = f"https://projeto-agno-api.onrender.com/agents/{AGENT_ID}/runs"
 ```
 
 | Campo | Valor |
